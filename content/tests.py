@@ -51,7 +51,7 @@ from urllib.request import urlopen
 
 
 class LauncherTests(LiveServerTestCase):
-    port = 8127
+    port = 0
     host = '127.0.0.1'
 
     def test_portfolio_login(self):

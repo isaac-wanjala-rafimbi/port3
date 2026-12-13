@@ -59,3 +59,8 @@ class Project(Item):
     screenshot = models.CharField(max_length=40, blank=True, editable=False)
     details = models.TextField(blank=True)
     featured = models.BooleanField(default=False)
+
+class Photo(models.Model):
+    name = models.CharField(max_length=100, primary_key=True)
+    data = models.BinaryField()
+    created = models.DateTimeField(auto_now_add=True)

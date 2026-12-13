@@ -16,20 +16,35 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+import os
 
-# SECURITY WARNING: keep the secret key used in production secret!
-from django.core.management.utils import get_random_secret_key
-key_file = BASE_DIR / '.local-key'
-if not key_file.exists():
-    key_file.write_text(get_random_secret_key())
-SECRET_KEY = key_file.read_text()
+ONLINE = os.environ.get("VERCEL") == "1" or os.environ.get("IRW_ONLINE") == "1"
+DEBUG = not ONLINE
+ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+if ONLINE:
+    SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+    ALLOWED_HOSTS = ["isaac-rafimbi.vercel.app"]
+    for key in ("VERCEL_URL", "VERCEL_BRANCH_URL"):
+        if os.getenv(key):
+            ALLOWED_HOSTS.append(os.environ[key])
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 3600
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
+    SECURE_REFERRER_POLICY = "same-origin"
+    PASSWORD_RESET_TIMEOUT = 86400
+    SESSION_COOKIE_AGE = 43200
+    STORAGES = {
+        "default": {"BACKEND": "content.storage.PhotoStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+else:
+    from django.core.management.utils import get_random_secret_key
+    key_file = BASE_DIR / ".local-key"
+    if not key_file.exists():
+        key_file.write_text(get_random_secret_key())
+    SECRET_KEY = key_file.read_text()
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = ['localhost','127.0.0.1']
 MEDIA_ROOT = BASE_DIR / 'uploads'
 MEDIA_URL = '/uploads/'
 
@@ -130,3 +145,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SESSION_COOKIE_NAME = 'irw_sessionid'
 CSRF_COOKIE_NAME = 'irw_csrftoken'
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_URL = "/static/"
+if ONLINE:
+    import dj_database_url
+    DATABASES["default"] = dj_database_url.parse(
+        os.environ["DATABASE_URL"], ssl_require=True, conn_max_age=0,
+    )
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")

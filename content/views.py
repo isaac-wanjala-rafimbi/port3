@@ -38,3 +38,14 @@ def first_login(request):
         login(request, user)
         return redirect('admin:index')
     return render(request, 'setup.html', {'form': form})
+
+def photo(request, name):
+    from django.http import Http404, HttpResponse
+    from django.shortcuts import get_object_or_404
+    from .models import Photo
+
+    if not (Profile.objects.filter(photo=name).exists() or
+            Project.objects.filter(photo=name, visible=True).exists() or
+            request.user.is_staff):
+        raise Http404
+    return HttpResponse(bytes(get_object_or_404(Photo, pk=name).data), content_type="image/webp")

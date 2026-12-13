@@ -19,3 +19,20 @@ class ItemAdmin(admin.ModelAdmin):
     list_display = ('title', 'position', 'visible')
     list_editable = ('position', 'visible')
     search_fields = ('title', 'description')
+
+from django import forms
+
+
+class PhotoForm(forms.ModelForm):
+    def clean_photo(self):
+        photo = self.cleaned_data.get("photo")
+        if photo and not getattr(photo, "_committed", False):
+            if photo.size > 3 * 1024 * 1024:
+                raise forms.ValidationError("Choose a photo smaller than 3 MB.")
+            if photo.image.width * photo.image.height > 20000000:
+                raise forms.ValidationError("Choose a photo under 20 megapixels.")
+        return photo
+
+
+ProfileAdmin.form = PhotoForm
+ItemAdmin.form = PhotoForm
