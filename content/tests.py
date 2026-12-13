@@ -45,3 +45,15 @@ class EditorTests(TestCase):
             self.assertIn('uploads/photos/new.jpg', html)
             self.assertTrue((build/'uploads/photos/new.jpg').exists())
             self.assertFalse((build/'db.sqlite3').exists())
+
+from django.test import LiveServerTestCase
+from urllib.request import urlopen
+
+
+class LauncherTests(LiveServerTestCase):
+    port = 8127
+    host = '127.0.0.1'
+
+    def test_portfolio_login(self):
+        with urlopen(self.live_server_url + '/admin/', timeout=5) as response:
+            self.assertIn(b'IRW Portfolio', response.read())
