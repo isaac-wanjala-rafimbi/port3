@@ -1,0 +1,167 @@
+[
+  {
+    "model": "content.profile",
+    "pk": 1,
+    "fields": {
+      "initials": "IRW",
+      "name": "Isaac Rafimbi",
+      "surname": "Wanjala",
+      "role": "ICT & Application Support",
+      "location": "Nairobi, Kenya",
+      "bio": "I help staff and students resolve device, network and software issues. I explain each fix in plain language and follow up to make sure it works.",
+      "phone": "254768764442",
+      "email": "isaacralph982@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/isaac-rafimbi-3a8819216/",
+      "github": "https://github.com/isaac-wanjala-rafimbi"
+    }
+  },
+  {
+    "model": "content.skill",
+    "pk": 1,
+    "fields": {
+      "title": "Workflow automation",
+      "description": "Connecting applications, scheduling tasks and automating repetitive work with n8n and Python.",
+      "icon": "workflow",
+      "position": 1
+    }
+  },
+  {
+    "model": "content.skill",
+    "pk": 2,
+    "fields": {
+      "title": "Data analysis",
+      "description": "Organizing and summarizing data in Excel and Google Sheets, with basic SQL queries in MySQL.",
+      "icon": "chart",
+      "position": 2
+    }
+  },
+  {
+    "model": "content.skill",
+    "pk": 3,
+    "fields": {
+      "title": "Data annotation",
+      "description": "Applying labels to data using project guidelines and checking for inconsistent or missing labels.",
+      "icon": "tags",
+      "position": 3
+    }
+  },
+  {
+    "model": "content.skill",
+    "pk": 4,
+    "fields": {
+      "title": "Technical support",
+      "description": "Hardware and software troubleshooting, Android support, computer setup, networking and user training.",
+      "icon": "support",
+      "position": 4
+    }
+  },
+  {
+    "model": "content.skill",
+    "pk": 5,
+    "fields": {
+      "title": "Manual testing",
+      "description": "Checking application behavior, documenting issues and recording steps to reproduce them.",
+      "icon": "database",
+      "position": 5
+    }
+  },
+  {
+    "model": "content.skill",
+    "pk": 6,
+    "fields": {
+      "title": "BSc in Computer Science",
+      "description": "Kibabii University, 2019–2023. Additional training in AWS Cloud Practitioner, Python and data science.",
+      "icon": "education",
+      "position": 6
+    }
+  },
+  {
+    "model": "content.experience",
+    "pk": 1,
+    "fields": {
+      "title": "ICT Intern",
+      "organization": "Ministry of Education, Kenya",
+      "description": "I helped staff resolve computer and connectivity issues, walked them through digital applications and tracked support requests through follow-up.",
+      "dates": "Oct 2025 – Sep 2026",
+      "position": 1
+    }
+  },
+  {
+    "model": "content.experience",
+    "pk": 2,
+    "fields": {
+      "title": "Customer Support Clerk",
+      "organization": "Farmers Choice Ltd",
+      "description": "I answered customer enquiries, handled service requests and kept customer records up to date.",
+      "dates": "Jul – Sep 2025",
+      "position": 2
+    }
+  },
+  {
+    "model": "content.experience",
+    "pk": 3,
+    "fields": {
+      "title": "IT Support Attaché",
+      "organization": "Alupe University",
+      "description": "I set up workstations for staff and students, maintained computer labs, troubleshot network issues and updated the university website.",
+      "dates": "Sep – Dec 2022",
+      "position": 3
+    }
+  },
+  {
+    "model": "content.project",
+    "pk": 1,
+    "fields": {
+      "title": "Global Job Intelligence Agent",
+      "description": "I built this tool to find jobs open to applicants in Kenya. It gathers vacancies from employers’ career pages and hiring platforms, checks location requirements and ranks openings against a job seeker’s profile.",
+      "stack": "Python · FastAPI · React · TypeScript",
+      "featured": true,
+      "details": "Scheduled scans collect new listings and record how each vacancy was verified. I can review the results in a dashboard and edit my profile to change how the tool ranks jobs.",
+      "screenshot": "",
+      "link": "",
+      "position": 1
+    }
+  },
+  {
+    "model": "content.project",
+    "pk": 2,
+    "fields": {
+      "title": "MedSelect",
+      "description": "A hospital finder for people looking for care near them.",
+      "stack": "Django · JavaScript · Bootstrap",
+      "featured": false,
+      "details": "",
+      "screenshot": "images/Screenshot_1125.png",
+      "link": "https://github.com/isaac-wanjala-rafimbi/MedSelect-Application",
+      "position": 2
+    }
+  },
+  {
+    "model": "content.project",
+    "pk": 3,
+    "fields": {
+      "title": "Kind Hand International",
+      "description": "A website for a Ugandan charity working across East Africa.",
+      "stack": "WordPress",
+      "featured": false,
+      "details": "",
+      "screenshot": "images/Screenshot_1123.png",
+      "link": "",
+      "position": 3
+    }
+  },
+  {
+    "model": "content.project",
+    "pk": 4,
+    "fields": {
+      "title": "Wellness Tips Blog",
+      "description": "A blog about nutrition and everyday food choices.",
+      "stack": "WordPress",
+      "featured": false,
+      "details": "",
+      "screenshot": "images/Screenshot_1121.png",
+      "link": "",
+      "position": 4
+    }
+  }
+]
