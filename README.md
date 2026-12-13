@@ -4,7 +4,7 @@ Django 5.2 runs locally. Vercel receives a static build. The admin and SQLite da
 
 ## Edit on Windows
 
-1. Double-click **Edit.cmd**. Keep its window open. On first use, choose a username and password. Password typing is hidden.
+1. Double-click **Edit.cmd**. Keep its window open. On first use, create the only initial administrator in the local browser window. Complete setup before leaving the editor running.
 2. Sign in at [Django admin](http://127.0.0.1:8127/admin/). Edit your profile, skills and education, experience or projects. Save each change.
 3. Select **View site** to [preview](http://127.0.0.1:8127/). Lower position numbers appear first. Clear Visible to hide a record. Featured projects appear above the project grid.
 4. Double-click **Publish.cmd** to send the saved, visible content to isaac-rafimbi.vercel.app. Wait for the production URL. This uses Vercel CLI signed into the izzo3 account. Close the editor with Ctrl+C.

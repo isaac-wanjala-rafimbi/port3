@@ -11,3 +11,30 @@ def home(request):
         'featured': projects.filter(featured=True),
         'projects': projects.filter(featured=False),
     })
+
+
+def first_login(request):
+    """Offer initial setup only on this computer and only for an empty user table."""
+    from django.contrib import admin
+    from django.contrib.auth import get_user_model, login
+    from django.contrib.auth.forms import UserCreationForm
+    from django.db import transaction
+    from django.http import Http404
+    from django.shortcuts import redirect
+
+    if request.META.get('REMOTE_ADDR') not in ('127.0.0.1', '::1'):
+        raise Http404
+    users = get_user_model().objects
+    if users.exists():
+        return admin.site.login(request)
+    form = UserCreationForm(request.POST if request.method == 'POST' else None)
+    if request.method == 'POST' and form.is_valid():
+        with transaction.atomic():
+            if users.exists():
+                return redirect('admin:login')
+            user = form.save(commit=False)
+            user.is_superuser = user.is_staff = True
+            user.save()
+        login(request, user)
+        return redirect('admin:index')
+    return render(request, 'setup.html', {'form': form})

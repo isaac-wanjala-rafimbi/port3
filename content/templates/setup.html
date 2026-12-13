@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRW Portfolio | Create administrator</title>
+<link rel="stylesheet" href="/portfolio.css">
+<style>
+main{max-width:520px;margin:4vh auto;padding:24px}h1{font-size:32px}
+input{display:block;width:100%;font:inherit;border-radius:8px;padding:8px;border:1px solid #afcff7}
+.helptext,ul{font-size:14px}.errorlist{color:#ffcfb5}button{font:inherit;cursor:pointer}
+</style></head><body><main>
+<strong>IRW Portfolio</strong><h1>Create your admin account</h1>
+<p>This account is for the editor on this computer. Saving edits changes your local preview. Run Publish.cmd to update Vercel.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<button class="btn">Create account and open editor</button></form>
+</main></body></html>

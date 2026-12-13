@@ -3,9 +3,10 @@ from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views.static import serve
-from content.views import home
+from content.views import home, first_login
 
 urlpatterns = [
+    path('admin/login/', first_login, name='first_login'),
     path('admin/', admin.site.urls),
     path('', home),
     path('portfolio.css', serve, {'document_root': settings.BASE_DIR, 'path':'portfolio.css'}),

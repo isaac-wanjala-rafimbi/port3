@@ -57,3 +57,18 @@ class LauncherTests(LiveServerTestCase):
     def test_portfolio_login(self):
         with urlopen(self.live_server_url + '/admin/', timeout=5) as response:
             self.assertIn(b'IRW Portfolio', response.read())
+
+
+class FirstLoginTests(TestCase):
+    def test_setup_once(self):
+        url = '/admin/login/'
+        self.assertContains(self.client.get('/admin/', follow=True), 'Create your admin account')
+        self.assertEqual(self.client.get(url, REMOTE_ADDR='192.0.2.1').status_code, 404)
+        import secrets
+        password = secrets.token_urlsafe(20)
+        response = self.client.post(url, {'username': 'owner', 'password1': password,
+                                         'password2': password}, follow=True)
+        self.assertContains(response, 'Edit your portfolio')
+        self.client.logout()
+        self.assertNotContains(self.client.get(url), 'Create your admin account')
+        self.assertEqual(get_user_model().objects.filter(is_superuser=True).count(), 1)
